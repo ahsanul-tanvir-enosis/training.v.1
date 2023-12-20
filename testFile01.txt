@@ -1,1 +1,2 @@
 let's add it to the stage and commit it
+this is the 2nd commit in this file
