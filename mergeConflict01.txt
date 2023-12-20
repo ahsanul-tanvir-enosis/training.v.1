@@ -1,1 +1,2 @@
 this file will be used for merge and conflict
+this line will get conflict
