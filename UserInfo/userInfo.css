@@ -1,0 +1,13 @@
+.container{
+    border: 1px solid black;
+}
+
+.input-group-append {
+    cursor: pointer;
+}
+
+.btn{
+    border: 1px solid black;
+    margin: 5px;
+    background-color: black;
+}
