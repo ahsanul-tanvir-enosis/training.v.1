@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manger</title>
+    <link rel="stylesheet" href="./taskManager.css" />
+    <link rel="stylesheet" href="./bootstrap.min.css" />
+  </head>
+  <body>
+    <div class="container row">
+      <form id="taskManagerForm" method="post" class="col">
+        <h3 class="text-center">Add Task</h3>
+        <div class="form-control form-control-md">
+          <label>Task Name</label>
+          <input type="text" id="taskName" />
+        </div>
+        <div class="form-control form-control-md">
+          <label>Parent Task</label>
+          <select id="parentTask">
+            <option value="parentTask">Parent Task</option>
+          </select>
+        </div>
+        <div class="form-control form-control-md">
+          <label>Expected Time Need</label>
+          <input type="number" id="expectedTimeNeeded" step="0.1" />
+        </div>
+        <div class="form-control form-control-md">
+            <input type="submit" class="btn btn-primary">
+        </div>
+      </form>
+      <div class="col">
+        <h3 class="text-center">Task List</h3>
+        <ul id="showTaskList">
+
+        </ul>
+      </div>
+    </div>
+
+    <script src="./taskManager.js"></script>
+  </body>
+</html>
+
+
+<!-- <ul id='showTaskList'>
+    <li id="task1">
+        <ul id="showTaskList_task1">
+            <li id="task1.1">
+                <ul>
+                    <li id="task1.1.1"></li>
+                    <li id="task1.1.2"></li>
+                </ul>
+            </li>
+            <li id="task1.2"></li>
+        </ul>
+    </li>
+    <li id="task2"></li>
+</ul> -->
