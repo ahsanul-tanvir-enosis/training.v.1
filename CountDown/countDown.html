@@ -1,42 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Count Down</title>
-    <link rel="stylesheet" href="./countDown.css">
-</head>
-<body>
+    <link rel="stylesheet" href="./countDown.css" />
+  </head>
+  <body>
     <div class="container text-center">
-        <div class="stop-watch">
-            <h3>Count Down</h3>
+      <div class="stop-watch">
+        <h3>Count Down</h3>
 
-            <hr/><br/>
+        <hr />
+        <br />
 
-            <label>Enter Hour: </label>
-            <input type = "number" id = "timer_hour">
+        <label>Enter Hour: </label>
+        <input type="number" id="timer_hour" />
 
-            <br/><br/>
+        <br /><br />
 
-            <label>Enter Minute: </label>
-            <input type = "number" id = "timer_minute">
+        <label>Enter Minute: </label>
+        <input type="number" id="timer_minute" />
 
-            <br/><br/>
-            <p id="zeroCountDown"></p>
-            <button id = "count-down" onclick="startWatch()">Start</button>
-            <br/><br/>
+        <br /><br />
+        <p id="zeroCountDown"></p>
+        <button id="count-down" onclick="startWatch()">Start</button>
+        <br /><br />
 
-            <label id="hour">00</label>
-            <span style="font-size: 40px">:</span>
-            <label id="minute">00</label>
-            <span style="font-size: 40px">:</span>
-            <label id="second">00</label>
-            <p id="time-up"></p>
-            
-        </div>
+        <label id="hour">00</label>
+        <span style="font-size: 40px">:</span>
+        <label id="minute">00</label>
+        <span style="font-size: 40px">:</span>
+        <label id="second">00</label>
+        <p id="time-up"></p>
+      </div>
     </div>
-    
-    <script src="./countDown.js"></script>
 
-</body>
+    <script src="./countDown.js"></script>
+  </body>
 </html>

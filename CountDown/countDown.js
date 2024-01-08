@@ -1,56 +1,69 @@
+function makeTwoDigitSign(value) {
+  if (value < 10) return "0" + value;
+  return value;
+}
 
-function startWatch(){
-    console.log('Stop watch Begin');
-    let inputHour = document.getElementById('timer_hour');
-    let inputMinute = document.getElementById('timer_minute');
+// 1. startWatch() implementation
+function startWatch() {
+  // 1.1 geting inputs using ID
+  let inputHour = document.getElementById("timer_hour");
+  let inputMinute = document.getElementById("timer_minute");
 
-    let totalMinute = inputHour.value*60 + inputMinute.value;
-    console.log(`totalMinute: ${totalMinute}`);
-    if(totalMinute==0){
-        return;
+  let totalMinute = inputHour.value * 60 + inputMinute.value;
+
+  // 1.2 checking if totalMinute is zero
+  if (totalMinute == 0) {
+    return false;
+  }
+
+  // 2. getting all display id
+  let countDown = document.getElementById("count-down");
+  countDown.disabled = true;
+  let lblHour = document.getElementById("hour");
+  let lblMinute = document.getElementById("minute");
+  let lblSecond = document.getElementById("second");
+
+  let totalSecond = totalMinute * 60;
+
+  // 2.1 checking if there is a null value
+  let secondValue = -1;
+  let minuteValue = inputMinute.value == "" ? 0 : inputMinute.value;
+  let hourValue = inputHour.value == "" ? 0 : inputHour.value;
+
+  // 2.2 ensure to display two digits in the beginning.
+  lblHour.innerHTML = makeTwoDigitSign(hourValue);
+  lblMinute.innerHTML = makeTwoDigitSign(minuteValue);
+
+  // 3. setInterval implementation
+  let clock = setInterval(function () {
+    // 3.1 checking conditions to break Interval
+    if (secondValue == 0 && minuteValue == 0 && hourValue == 0) {
+      countDown.disabled = false;
+      let timeUp = document.getElementById("time-up");
+      timeUp.innerHTML = "Your time has finished! Thank you for your time!";
+      timeUp.style.color = "red";
+      timeUp.style.backgroundColor = "black";
+      clearInterval(clock);
     }
-    let countDown = document.getElementById('count-down');
-    countDown.disabled = true;
-    let lblHour = document.getElementById('hour');
-    let lblMinute = document.getElementById('minute');
-    let lblSecond = document.getElementById('second');
 
-    // lblMinute.innerHTML = totalMinute;
-    let totalSecond = totalMinute*60;
+    // 3.2 checking if second goes lower than 0 to decrease a minute
+    if (secondValue == -1) {
+      secondValue = 59;
+      minuteValue--;
+    }
 
-    let secondValue = -1;
-    let minuteValue = (inputMinute.value==''? 0 : inputMinute.value);
-    let hourValue = (inputHour.value==''? 0 : inputHour.value);
+    // 3.3 checking if minute goes lower than 0 to decrease an hour
+    if (minuteValue == -1) {
+      minuteValue = 59;
+      hourValue--;
+    }
 
-    lblHour.innerHTML = (hourValue < 10? '0' + hourValue: hourValue);
-    lblMinute.innerHTML = (minuteValue < 10? '0' + minuteValue: minuteValue);
+    // 3.4 ensure to display two digits always.
+    lblHour.innerHTML = makeTwoDigitSign(hourValue);
+    lblMinute.innerHTML = makeTwoDigitSign(minuteValue);
+    lblSecond.innerHTML = makeTwoDigitSign(secondValue);
 
-    console.log(`totalSecond: ${totalSecond}`);
-
-    let clock = setInterval(function(){
-        if(secondValue==0 && minuteValue==0 && hourValue==0){
-            countDown.disabled = false;
-            let timeUp = document.getElementById('time-up');
-            timeUp.innerHTML = "Your time has finished! Thank you for your time!";
-            timeUp.style.color = "red";
-            clearInterval(clock);
-        }
-        if(secondValue==-1){
-            secondValue = 59;
-            minuteValue--;
-        }
-        if(minuteValue==-1){
-            minuteValue = 59;
-            hourValue--;
-        }
-        lblHour.innerHTML = (hourValue < 10? '0' + hourValue: hourValue);
-        lblMinute.innerHTML = (minuteValue < 10? '0' + minuteValue: minuteValue);
-        lblSecond.innerHTML = (secondValue < 10? '0' + secondValue: secondValue);
-        
-        secondValue--;
-        totalSecond--;
-        console.log('Start');
-    },1000);
-
-    console.log('Stop Watch End');
+    secondValue--;
+    totalSecond--;
+  }, 1000);
 }
